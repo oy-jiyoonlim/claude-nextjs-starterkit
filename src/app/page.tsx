@@ -1,95 +1,69 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link"
+import { Palette, Shield, Zap } from "lucide-react"
 
-export default function Home() {
+import { siteConfig } from "@/config/site"
+import { Button } from "@/components/ui/button"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+
+const features = [
+  {
+    title: "빠른 개발",
+    description: "Next.js v15 + Turbopack으로 빠른 개발 환경을 제공합니다.",
+    icon: Zap,
+  },
+  {
+    title: "모던 UI",
+    description: "Tailwind CSS v4와 shadcn/ui로 세련된 디자인을 구현합니다.",
+    icon: Palette,
+  },
+  {
+    title: "타입 안전",
+    description: "TypeScript 기반으로 안정적인 코드를 작성할 수 있습니다.",
+    icon: Shield,
+  },
+]
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div className="flex min-h-svh flex-col">
+      <Header />
+      <main className="flex-1">
+        {/* Hero 섹션 */}
+        <section className="flex flex-col items-center justify-center gap-6 px-4 py-24 text-center md:py-32">
+          <h1 className="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">
+            {siteConfig.name}
+          </h1>
+          <p className="max-w-xl text-lg text-muted-foreground">
+            {siteConfig.description}
+          </p>
+          <div className="flex gap-3">
+            <Button asChild size="lg">
+              <Link href="/dashboard">시작하기</Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/about">더 알아보기</Link>
+            </Button>
+          </div>
+        </section>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
+        {/* 기능 소개 섹션 */}
+        <section className="container mx-auto px-4 pb-24">
+          <div className="grid gap-6 md:grid-cols-3">
+            {features.map((feature) => (
+              <Card key={feature.title}>
+                <CardHeader>
+                  <feature.icon className="mb-2 h-8 w-8 text-primary" />
+                  <CardTitle>{feature.title}</CardTitle>
+                  <CardDescription>{feature.description}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      <Footer />
     </div>
-  );
+  )
 }

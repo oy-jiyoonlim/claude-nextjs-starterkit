@@ -5,7 +5,6 @@ import { siteConfig } from "@/config/site"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Header } from "@/components/layout/header"
-import { Footer } from "@/components/layout/footer"
 
 const features = [
   {
@@ -63,7 +62,6 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   )
 }
